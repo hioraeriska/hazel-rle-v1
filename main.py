@@ -109,7 +109,11 @@ def main():
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     name = os.listdir(inp)[0]
     with open(inp + "/" + name, "rb") as f:
-        d = f.read().rstrip(b"\r\n")
+        d = f.read()
+    if d.endswith(b"\n"):
+        d = d[:-1]
+        if d.endswith(b"\r"):
+            d = d[:-1]
     if not d:
         result = b""
     elif len(d) >= 8192:
